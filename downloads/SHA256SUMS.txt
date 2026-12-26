@@ -1,0 +1,4 @@
+f2c434be6dd08410d758450ae3c6b846f3996c6c3e690ae01f89222352c4a5f0  OpenRoad-1.2.0-linux-amd64.deb
+ab89e5e04d72ff2e0a138256bdaf83f51bf975332e873008dcec628416b3df8b  OpenRoad-1.2.0-mac-apple-silicon.dmg
+ca563ed72a3318b84f8237d0196d11813e4e611daf3931226bb119c2477febba  OpenRoad-1.2.0-mac-intel.dmg
+3777ccadc3b79f266a5037718f4b2cc6fa12c02e897468d52289846fb30bce82  OpenRoad-1.2.0-windows.zip
