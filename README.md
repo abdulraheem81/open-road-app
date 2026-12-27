@@ -25,7 +25,7 @@ A free 3D driving game for learning Arabic and English letters. Drive through a 
 | Camera, radio, horn, siren | C, R, H, E |
 | Pause | Esc |
 
-Gamepads work too.
+Gamepads work too. On phones and tablets, turn the screen sideways: the car drives by itself and you steer with the on-screen arrows.
 
 ## If your computer warns you
 

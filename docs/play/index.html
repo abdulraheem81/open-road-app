@@ -93,7 +93,8 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
-	</head>
+	<style>html,body,#canvas{touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}</style>
+</head>
 	<body>
 		<canvas id="canvas">
 			Your browser does not support the canvas tag.
@@ -111,8 +112,17 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":50808536,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":50816284,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
+// Phones and tablets use another texture format, so they get their own game file.
+{
+	const gl = document.createElement('canvas').getContext('webgl2');
+	const forced = location.search === '?phone'; // for testing
+	if (gl && gl.getExtension('WEBGL_compressed_texture_etc') && (forced || !gl.getExtension('WEBGL_compressed_texture_s3tc'))) {
+		GODOT_CONFIG.mainPack = 'phone.pck';
+		GODOT_CONFIG.fileSizes = Object.assign({}, GODOT_CONFIG.fileSizes, { 'phone.pck': 50816284 });
+	}
+}
 const engine = new Engine(GODOT_CONFIG);
 
 (function () {

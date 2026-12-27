@@ -82,9 +82,9 @@ footer{padding:28px 0 48px;font-size:16px;border-top:1px solid rgba(34,38,45,.16
 <main>
 <section class="road" id="play"><div class="wrap">
 <h2>Play now</h2>
-<p>You need a keyboard or a gamepad. The first load is about 90 MB, so give it a minute.</p>
+<p>Works on computers, tablets and phones. The first load is about 90 MB, so use Wi-Fi and give it a minute.</p>
 <div class="stage" id="stage"><button class="btn" id="start">Start the game</button></div>
-<div class="under"><span>Steer with A and D or the arrows, W to go.</span><span>Press Esc to pause.</span><a href="play/">Open it in a full page</a></div>
+<div class="under"><span>Computer: W to go, A and D or the arrows to steer, Esc to pause.</span><span>Phone or tablet: turn it sideways and tap the arrows. The car drives by itself.</span><a href="play/">Open it in a full page</a></div>
 </div></section>
 
 <section><div class="wrap">
@@ -125,7 +125,8 @@ footer{padding:28px 0 48px;font-size:16px;border-top:1px solid rgba(34,38,45,.16
 <tr><td>Radio</td><td>R</td></tr>
 <tr><td>Horn, siren</td><td>H, E</td></tr>
 <tr><td>Pause</td><td>Esc</td></tr>
-</table></div>
+</table>
+<p>On a touch screen, buttons appear for steering, stop, horn, camera and pause. Drag anywhere else to look around.</p></div>
 <div><h2>If your computer warns you</h2>
 <p><strong>Mac:</strong> try to open the game once, then go to System Settings, Privacy &amp; Security, and choose Open Anyway.</p>
 <p><strong>Windows:</strong> unzip the file, open the game, choose More info, then Run anyway.</p>
@@ -157,7 +158,9 @@ footer{padding:28px 0 48px;font-size:16px;border-top:1px solid rgba(34,38,45,.16
 	};
 	wall('en', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ');
 	wall('ar', 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي');
+	const touch = matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches;
 	const start = () => {
+		if (touch) { location.href = 'play/'; return; } // small screens get the whole page
 		const f = document.createElement('iframe');
 		f.src = 'play/';
 		f.title = 'Open Road game';
@@ -166,7 +169,7 @@ footer{padding:28px 0 48px;font-size:16px;border-top:1px solid rgba(34,38,45,.16
 		document.getElementById('stage').replaceChildren(f);
 	};
 	document.getElementById('start').addEventListener('click', start);
-	document.getElementById('go').addEventListener('click', () => { if (!document.querySelector('#stage iframe')) start(); });
+	document.getElementById('go').addEventListener('click', (e) => { if (touch) e.preventDefault(); if (!document.querySelector('#stage iframe')) start(); });
 }
 </script>
 </body>
