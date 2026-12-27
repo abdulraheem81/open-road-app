@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abdulraheem81.github.io/open-road-app/sitemap.xml
